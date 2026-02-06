@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Barbie Land, Reino Encantado | Parque de Diversões</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --pink-primary: #FF69B4;
+            --pink-light: #FFB6D9;
+            --pink-dark: #E91E8C;
+            --pink-pastel: #FFC0CB;
+            --purple-accent: #DA70D6;
+            --white: #FFFFFF;
+            --cream: #FFF5F7;
+            --gold: #FFD700;
+            --shadow: rgba(233, 30, 140, 0.3);
+        }
+        * {
+            margin:0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #b76fb1;
+            overflow-x: hidden;
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 225, 235, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 4 4px 20px var(--shadow);
+            z-index: 0;
+            animation: slideDown 0.8s ease;
+            height: 60;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .nav-container {
+            max-width: 150%;
+            margin:  0.5 auto;
+            padding: 0.5rem 1.0rem;
+            display: grid; 
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+        }
+        .logo {
+            justify-self: start;
+            font-family: 'Pacifico', cursive;
+            font-size: 0rem;
+            background: linear-gradient(135deg, var(--pink-primary), var(--purple-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .nav-links {
+            justify-self: center;
+            display: flex;
+            gap: 4rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--pink-dark);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--purple-accent);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--pink-primary), var(--purple-accent));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ÍCONES SOCIAIS */
+        .social-icons {
+            justify-self: end;
+            display: block;
+            gap: 1rem;
+        }
+
+        .social-icons a {
+            color: var(--pink-dark);
+            font-size: 2rem; 
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--purple-accent);
+            transform: scale(2) rotate(10deg);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            margin-top: 70px;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)), 
+                        url(img/vista\ parque.png);
+            background-size: contain;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+     
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(rgb(255, 29, 176)),
+                        radial-gradient(rgb(255, 0, 174));
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            padding: 2rem;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(50px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 6px 30px rgba(0,0,0,0.5),
+                         0 0 60px rgba(255, 255, 255, 0.684);
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 300;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3.5rem;
+            background: linear-gradient(135deg, rgb(255, 118, 212), pink);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(255, 107, 53, 0.7);
+            background: linear-gradient(135deg, rgb(255, 157, 173), rgb(255, 157, 173));
+        }
+
+        /* Elementos decorativos flutuantes */
+        .float-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-element:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .float-element:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .float-element:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+            }
+        }
+
+        /* --- RESTO DAS SEÇÕES --- */
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--pink-primary), var(--purple-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 300;
+        }
+
+        /* CALENDÁRIO */
+        #calendario-section {
+            background: linear-gradient(135deg, #FFE4F0 0%, #FFB6D9 100%);
+        }
+
+        .calendario-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .calendario-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.2);
+        }
+
+        .horarios-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.2);
+        }
+
+        .horarios-container h3 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--pink-primary), var(--purple-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .horario-item {
+            background: linear-gradient(135deg, #FFF5F7, #FFF);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--pink-primary);
+            transition: all 0.3s ease;
+        }
+
+        .horario-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
+        }
+
+        .horario-item h4 {
+            color: var(--pink-dark);
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .horario-item p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0.3rem 0;
+        }
+
+        .horario-destaque {
+            background: linear-gradient(135deg, var(--pink-light), var(--pink-pastel));
+            border-left-color: var(--purple-accent);
+        }
+
+        .horario-icon {
+            font-size: 1.3rem;
+        }
+
+        .calendario-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .calendario-header h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: var(--pink-primary);
+        }
+
+        .calendario-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .calendario-controls button {
+            background: var(--pink-primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .calendario-controls button:hover {
+            background: var(--pink-dark);
+            transform: scale(1.05);
+        }
+
+        #mesAno {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--pink-primary);
+            min-width: 200px;
+            text-align: center;
+        }
+
+        #calendario {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1rem;
+        }
+
+        .dia-semana {
+            text-align: center;
+            font-weight: 600;
+            color: var(--pink-dark);
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .dia {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dia.disponivel {
+            background: #E8FFF3;
+            color: #00A859;
+            border: 2px solid #00A859;
+        }
+
+        .dia.disponivel:hover {
+            background: #00A859;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .dia.limitado {
+            background: #FFF4E6;
+            color: #FF8C00;
+            border: 2px solid #FF8C00;
+        }
+
+        .dia.limitado:hover {
+            background: #FF8C00;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .dia.indisponivel {
+            background: #FFE4E4;
+            color: #FF4444;
+            border: 2px solid #FF4444;
+            cursor: not-allowed;
+        }
+
+        .legenda {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .legenda-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legenda-cor {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        /* EXPERIÊNCIA */
+        #experiencia {
+            background: linear-gradient(135deg, #6B2C5B 0%, #9B4D8A 100%);
+            color: white;
+        }
+
+        .experiencia-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(255,182,217,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--pink-light);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .experiencia-image {
+            background: linear-gradient(135deg, var(--pink-light), var(--purple-accent));
+            border-radius: 20px;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        #atracoes {
+            background: var(--cream);
+        }
+
+        .atracoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .atracao-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        .atracao-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(255, 20, 147, 0.25);
+        }
+
+        .atracao-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--pink-light), var(--purple-accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .atracao-content {
+            padding: 2rem;
+        }
+
+        .atracao-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--pink-primary);
+            margin-bottom: 1rem;
+        }
+
+        .atracao-description {
+            color: #666666;
+            line-height: 1.8;
+        }
+
+        #ingressos {
+            background: linear-gradient(135deg, #FFE4F0 0%, #F0E4FF 100%);
+        }
+
+        .ingressos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .ingresso-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.2);
+            position: relative;
+            transition: all 0.4s ease;
+            
+          
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .ingresso-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(255, 20, 147, 0.3);
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .badge-melhor {
+            background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+        }
+
+        .badge-economia {
+            background: linear-gradient(135deg, #FF8C00, #FF6347);
+        }
+
+        .ingresso-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--pink-primary);
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .price-currency {
+            font-size: 1.5rem;
+            vertical-align: super;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .features-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #666666;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            color: var(--pink-primary);
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .btn-comprar {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            
+            margin-top: auto; 
+        }
+
+        .btn-comprar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+        }
+
+        #galeria {
+            background: white;
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .galeria-item {
+            height: 300px;
+            background: linear-gradient(135deg, var(--pink-light), var(--purple-accent));
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .galeria-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(255, 20, 147, 0.3);
+        }
+
+        #contato {
+            background: var(--cream);
+        }
+
+        .contato-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.15);
+        }
+
+        .contato-info h3 {
+            color: var(--pink-primary);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .contato-item {
+            margin-bottom: 1.5rem;
+            color: #666666;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .contato-item strong {
+            color: var(--pink-primary);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #6B2C5B 0%, #9B4D8A 100%);
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin:  auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--pink-light);
+            margin-bottom: 1rem;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--pink-light);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.7);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 968px) {
+            .nav-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .logo {
+                justify-self: center;
+            }
+
+            .nav-links {
+                justify-self: center;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .social-icons {
+                justify-self: center;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .experiencia-content {
+                grid-template-columns: 1fr;
+            }
+
+            .calendario-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .calendario-header {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .social-icons a {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+           <div class="logo">
+                <img src="Logo - editada.png" alt="Barbie Land Reino Encantado" width:50% height="60">
+                <img src="titulo2.png" alt="Barbie Land Reino Encantado" width:20% height="50">
+            </div> 
+            <ul class="nav-links">
+                    <li><a href="#calendario-section">Como Chegar</a></li>
+                    <li><a href="#ingressos">Ticketmania</a></li>
+                    <li><a href="#atracoes">Atrações</a></li>
+                    <li><a href="#galeria">Avaliações</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                    <li><a href="#experiencia">Experiência</a></li>
+            </ul>
+
+            <div class="social-icons">
+                <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+            
+           
+            
+            
+            
+        
+    </nav>
+
+    <section class="hero">
+        <div class="float-element"></div>
+        <div class="float-element"></div>
+        <div class="float-element"></div>
+        
+        <div class="hero-content">
+            <h1>Viva o Extraordinário</h1>
+            <p>Onde cada momento se transforma em memória</p>
+            <a href="#calendario-section" class="cta-button">Reserve Sua Visita</a>
+        </div>
+    </section>
+
+    <section id="calendario-section">
+        <div class="calendario-wrapper">
+            <div class="calendario-container">
+                <div class="calendario-header">
+                    <h2> Planeje sua Visita</h2>
+                    <div class="calendario-controls">
+                        <button onclick="mesAnterior()">← Anterior</button>
+                        <div id="mesAno"></div>
+                        <button onclick="proximoMes()">Próximo →</button>
+                    </div>
+                </div>
+                <div id="calendario"></div>
+                <div class="legenda">
+                    <div class="legenda-item">
+                        <div class="legenda-cor" style="background: #E8FFF3; border: 2px solid #00A859;"></div>
+                        <span>Disponível</span>
+                    </div>
+                    <div class="legenda-item">
+                        <div class="legenda-cor" style="background: #FFF4E6; border: 2px solid #FF8C00;"></div>
+                        <span>Vagas Limitadas</span>
+                    </div>
+                    <div class="legenda-item">
+                        <div class="legenda-cor" style="background: #FFE4E4; border: 2px solid #FF4444;"></div>
+                        <span>Fechado</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="horarios-container">
+                <h3>⏰ Horários de Funcionamento</h3>
+                
+                <div class="horario-item horario-destaque">
+                    <h4><span class="horario-icon">🌅</span> Fim de Semana & Feriados</h4>
+                    <p><strong>Sábados, Domingos e Feriados</strong></p>
+                    <p>Das 9h às 20h</p>
+                </div>
+
+                <div class="horario-item">
+                    <h4><span class="horario-icon">☀️</span> Terça a Sexta</h4>
+                    <p>Das 10h às 18h</p>
+                </div>
+
+                <div class="horario-item">
+                    <h4><span class="horario-icon">🚫</span> Fechado</h4>
+                    <p><strong>Segundas-feiras</strong></p>
+                    <p>Parque fechado para manutenção</p>
+                </div>
+
+                <div class="horario-item" style="border-left-color: #FFD700; background: linear-gradient(135deg, #FFFBEA, #FFF);">
+                    <h4><span class="horario-icon">💡</span> Dica Especial</h4>
+                    <p>Chegue cedo nos finais de semana para aproveitar as atrações com menos filas!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experiencia">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" style="color: var(--pink-light);">A Experiência Barbie Land</h2>
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Números que contam nossa história</p>
+            </div>
+
+            <div class="experiencia-content">
+                <div class="stats-grid">
+                    <div class="stat-card fade-in">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">Atrações Incríveis</span>
+                    </div>
+                    <div class="stat-card fade-in">
+                        <span class="stat-number">1M+</span>
+                        <span class="stat-label">Visitantes Felizes</span>
+                    </div>
+                    <div class="stat-card fade-in">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Shows Diários</span>
+                    </div>
+                    <div class="stat-card fade-in">
+                        <span class="stat-number">4.9⭐</span>
+                        <span class="stat-label">Avaliação Média</span>
+                    </div>
+                </div>
+                <div"><img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEVLoo3RkRHRAXVUYksBnakV7%2BMekSzgs%2BeAkZ9S83K3XbrVH4KcESFsWAb5gC%2BDNhTJ%2B85OHNavS1zU0Tz7njWPxthrEMAU3Ft%2B6UWKxbsdUhEF7J3deyOH76utMZlV0UwNNGswFS0iSt27uQUeg6EAsIlfRQ%2FM5Bc0VjSwCGcf09iUfU3cDT3p7zbgBPxFklbbgwrzgCJjr%2BsrsIa92LUys7M51O8Vm5K1a5rGkNKLDqi4hSRaTz8GjS6FDQjBKcWtbgNg84zet4TTQSJcr9QAQbJuMKAw0bBH7yFA5zlMVIUyVLwFAFTjctTXlyoV4iXGkEiWDFXBM8SGxqpjUBoe8LqmIh13KdZ%2Bd2Jp9HX0afi6709gHAuHESaoDHjB7%2FJtkxEh1p5io45WQWkaaT6Yy1xz9GQwdQlxwsT%2BH%2Fgib26Pa%2F1oCp4Bg7Jt7HoUPMVVTvvXv3iIilJUpwsz33h%2FTsQ5sKKkpYXGmp5TAq8LP5pz7TBjQtEDFzicJrODC8f8JF%2BQ8tGyVz3%2FEGgzXbJmHcQPJe%2BFgUHLodMSiaENCciovzjlJTprSgDybC30oovXZvV0KFz7SxIAVh2O&allow_caching=true&sz=w512-k" alt="">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="atracoes">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">🎡 Atrações Mágicas</h2>
+                <p class="section-subtitle">Diversão para toda a família</p>
+                <div class="img"></div>
+            </div>
+
+            <div class="atracoes-grid">
+                <div class="atracao-card fade-in">
+                    <div class="atracao-image"><img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEV71ezzRByZffiK%2BdiTmxumobEWxJRRiWrGNYQprkL4I5MnO%2BKyqBa%2FoGeeI0JEUmtGkBN%2BchjCB5fTKVSFdiCiMFdTsy3i%2B3E6hg3zrOeUId1%2FmrfwGVjddTTjFK3xVJYUZ1xXUsF4Gqh52Fkb19x6B0VRc88dtQoHxJWEohzrF4eG3rv542RhNPCclra9reH0VbG4zRJktLqS7vBVUlV3OKXKp5nnS%2FQ%2BqgY1gQpe30ASuMYLNLa3lUvVBFwevTjvA9PgbW6nNfCY2v6WaKuIptruHm8lJKQ1qAaXUzUZMYe3NPH1SX%2FJYW9vD%2FmmhWqZhBdc585foZi%2B1qOxHmSHIi1NaHCcbxlI%2Fhx6BG%2FUD%2BxpxAagEOdzso9mcNrJWXb8TV%2FD41qiVlijTP9XQDf1S0Hdp8zECjW%2BGqfZY2b7A5dRK9d%2FFMJ3P1kSr8sNQdXR8jpLv2ta0hftqZDUyd5SzUcYD1JM%2B7TCMxv%2BZpqHOQCnOsYe94uRpDJYhudTJEW0zNSMIMmS%2Fy%2BHplMLH94nZ3jxhHQynpkS8QDYEGuSRnBnyQpYoN%2FqhY%2FTwsKPbbCSOyKqt1sPmUWeur%2Bu&allow_caching=true&sz=w512-k" alt=""></div>
+                    <div class="atracao-content">
+                        <h3 class="atracao-title">Roda Gigante Rosa</h3>
+                        <p class="atracao-description">Vista panorâmica incrível do parque. Perfeita para fotos inesquecíveis com toda a família.</p>
+                    </div>
+                </div>
+
+                <div class="atracao-card fade-in">
+                    <div class="atracao-image"><img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fjpeg&attachment_token=AOo0EEX6UhEe5596hADw9xD1qytG%2FVkVNw%2F%2FidxWCyJuoRbLvd%2Ffc%2BFgDPa%2FwtSuOZSthlXYRQ9WA7YrqLroYABZzluZZoOKJwasg65aa%2BOSJOhf0OWjMhyyQVR6XoVmLja9qXfJa8qMdZJtDITMiTVY10ZsKKCw%2B%2BBFvYhH3aUQG%2FVCzJz5cLhCBe2j6ukNe%2FuwxMwERSoHMzRmwCDYpQy5%2Fon6veU0wN%2F6GxyUzC%2F%2BsUoO67ttsE4N0wU1edBtjaSeb5ILmOOhHa%2BFJctRvg2uJ7iEMiYKAL6t%2BEZdKhwBKelrxkb5Kau6RZJEfk%2FHR918HIagVKuXySw9Bgf9AfRXXr0Oi0RtdIv0Lv4zsl2VPghjL8DhwqLufzwi72qKjJrjdLFzeS7QGbxDLkbNVdXfh3PD%2FOL%2ByrkV3%2BsxgKg8p%2FLMOS16whEPQSDL44Ss4wSYOaEGThLnT5XWi1K%2Fyum%2B0bRClCt4WQX23f6RF58fkCmcNF5uEhNsjHfCSp%2FxFLQXx5Aj6RvXMiS6igUsrtUI9dttSrwUq9XgDVMSNIS1kU4th7xd4SYwvMJJ37FMW8yEnqP4O1r4NEDpU%2Bu4n7HkqwsJ96LgRDH%2FUkFgtlq7W9TRQQBbNd01Xo5RzMwrpw%3D%3D&allow_caching=true&sz=w512-k"></div>
+                    <div class="atracao-content">
+                        <h3 class="atracao-title">Dreamhouse Adventures</h3>
+                        <p class="atracao-description">Área de simulado da casa da Barbie com diversas interações com os personagens.</p>
+                    </div>
+                </div>
+
+                <div class="atracao-card fade-in">
+                    <div class="atracao-image"><img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fpng&attachment_token=AOo0EEXnVCEXVpI6Wq8S1E5ZZPZ0c3YElTfnBu6HKvFjSefrTAKQeTxN2fpwut34ufr4BV1R7O1gMpPARei7tW4O7lWesX5WDkLE7ndBwBmIBrMH5%2BS6wjadoQoBDulO7QyOMFtmLsdvgLcomj1Q%2B%2BW1IB7YaR8hpLXSng7JdaK4n1AODzVlNruHvZNcSMfjDOcnqDkkzGgzQ4h7k89DgYEHENq5pkUE2n4ZidZbc11x8U7ZRcDVbqXqrtM1GJUrLkeowuHlXoDKccAIu7fTKEGR7AnUvDqq4oyLUwQWEyRez6LgtcgLVepcvIqgVdmDwO%2FXGbFkmbueY41fUTTaBUiUtSuV%2Butsnj4u718mxkDyf2h4cYYyjBaCwCUavrdc2kfScOVIdPyjl3iOP3TCnDdo6XJf%2FEsK9KZuhIr93STcWmY%2FUrSRvOSZsBBq74lorck%2BRqVjhU2o6%2F3LzWTlMzqGijrxwpc12QCBJ0meH68SqK8W%2FkYy1X1VJyfNSZe3lPq6kI0u2FOXhvcsKMN6%2Byk3WhNqHnw%2FP%2FJG3O37EXFNMC%2BZM5yU5lqVOyOA8naybZk1dZW3Rz8IFBfm05wsi80y%2FA%3D%3D&allow_caching=true&sz=w512-k" alt=""></div>
+                    <div class="atracao-content">
+                        <h3 class="atracao-title">Fashion District</h3>
+                        <p class="atracao-description">Um clássico para todas as idades. Cavalos encantados em uma viagem nostálgica.</p>
+                    </div>
+                </div>
+
+                <div class="atracao-card fade-in">
+                    <div class="atracao-image"><img src="https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fjpeg&attachment_token=AOo0EEXgV6AJX2VpwQPtblU30HbSLVhi%2BCob690byv%2FJ0EfLtHerluq1NN5EN83FQmdWi3Wk%2F8AaV7bukUcOjavR7lLQhKcQxaMRm7VNlQcg8ynbNCutBXTSSnD5zIB4mWeFxN2dYNJYECsQsGPoKRnyK%2BfH%2B%2BzdFWL8F70%2BITCE9Hm0d%2FhzFNJAS1M42yPR%2FHOVLbE6TlmXbl91cUhsQbyrbp3u5RTRipGr96cUyPQ8CwWA7ljbunUywv2f90vaVoIebFCJlOD%2B3mYPWTsCJT5hcGzzXPKHrOjb0GO7riL66qT9MD787s6C6C%2F80VLxdCJfrfKbHpbKArXTolQ%2FCLPNQNbQxT6pbYifEA7Y6ST%2BL0CmCuZbXlTEtSXrunBHObe2UaturjVIJ43fpDk9lZPNKIL%2F2vVtgdHgOOzaFgbSBy9c5dlQfJ6ktZk%2BljEjPxY2o%2FU1lt%2FMxmycGSLvi78k6SOL2wIW%2FPCfpvg67e2hMd%2BBaSj7vGah5Gb%2FY%2FyRF8fE%2BWT%2B6k%2BrsQmNydejPg4vFWv8GHlUkYQi%2FPStlYCYh%2FvLbxrlUAuoH2i6t666JllJEYyJvW%2FeLor%2BPVgtTMNQzHk%2FQFjTD2gRYvn0Hl843gD8mlEVekH1NvG2GvNe&allow_caching=true&sz=w512-k" alt=""></div>
+                    <div class="atracao-content">
+                        <h3 class="atracao-title">Barbie Profissões</h3>
+                        <p class="atracao-description">Simuladores de voo (Astronauta), Estúdios de TV (Jornalista) e Laboratórios.</p>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+    </section>
+
+    <section id="ingressos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">🎫 Escolha seu Ingresso</h2>
+                <p class="section-subtitle">Planos para todos os estilos de diversão</p>
+            </div>
+
+            <div class="ingressos-grid">
+                <div class="ingresso-card fade-in">
+                    <h3 class="ingresso-title">Passaporte Mágico</h3>
+                    <div class="price">
+                        <span class="price-currency">R$</span> 120
+                    </div>
+                    <ul class="features-list">
+                        <li>Acesso a todas as atrações</li>
+                        <li>Válido por 1 dia</li>
+                        <li>Armário individual</li>
+                        <li>Wi-Fi gratuito</li>
+                        <li>Área de alimentação</li>
+                    </ul>
+                    <a href="#" class="btn-comprar">Comprar Agora</a>
+                </div>
+
+                <div class="ingresso-card fade-in">
+                    <div class="badge badge-melhor">⭐ MELHOR ESCOLHA</div>
+                    <h3 class="ingresso-title">Família Plus</h3>
+                    <div class="price">
+                        <span class="price-currency">R$</span> 449
+                    </div>
+                    <ul class="features-list">
+                        <li>4 pessoas (2 adultos + 2 crianças)</li>
+                        <li>Fast Pass sem filas</li>
+                        <li>Estacionamento incluso</li>
+                        <li>20% off no restaurante</li>
+                        <li>Armários família XL</li>
+                        <li>Área VIP exclusiva</li>
+                    </ul>
+                    <a href="#" class="btn-comprar">Comprar Agora</a>
+                </div>
+
+                <div class="ingresso-card fade-in">
+                    <div class="badge badge-economia">💰 ECONOMIA</div>
+                    <h3 class="ingresso-title">Anual VIP</h3>
+                    <div class="price">
+                        <span class="price-currency">R$</span> 999
+                    </div>
+                    <ul class="features-list">
+                        <li>Acesso ilimitado 365 dias</li>
+                        <li>Fast Pass permanente</li>
+                        <li>30% off em todo o parque</li>
+                        <li>Eventos exclusivos</li>
+                        <li>Estacionamento vitalício</li>
+                        <li>3 convidados grátis/mês</li>
+                    </ul>
+                    <a href="#" class="btn-comprar">Comprar Agora</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section id="contato">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">💌 Entre em Contato</h2>
+            </div>
+
+            <div class="contato-content">
+                <div class="contato-info">
+                    <h3>Fale Conosco</h3>
+                    
+                    <div class="contato-item">
+                        <strong>📞 Telefone:</strong><br>
+                        (11) 9999-8888
+                    </div>
+
+                    <div class="contato-item">
+                        <strong>📧 Email:</strong><br>
+                       <p>contato@barbieworld.com</p>
+                    </div>
+
+                    <div class="contato-item">
+                        <strong>📍 Endereço:</strong><br>
+                        Av. Dos Sonhos, 1000<br>
+                        São Paulo, SP
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>✨ BARBIE LAND</h3>
+                <p>O destino perfeito para quem busca diversão, aventura e momentos únicos em família.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="#atracoes">Atrações</a></li>
+                    <li><a href="#ingressos">Ingressos</a></li>
+                    <li><a href="#calendario-section">Calendário</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>⏰ Horário de Funcionamento</h3>
+                <p><strong>Terça a Sexta:</strong><br>10h às 18h</p>
+                <p style="margin-top: 1rem;"><strong>Sábados, Domingos e Feriados:</strong><br>9h às 20h</p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2026 Barbie Land, Reino Encantado. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Calendário Funcional
+        let mesAtual = new Date().getMonth();
+        let anoAtual = new Date().getFullYear();
+
+        const meses = [
+            'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+            'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+        ];
+
+        const diasSemana = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
+
+        function renderizarCalendario() {
+            const calendarioDiv = document.getElementById('calendario');
+            const mesAnoDiv = document.getElementById('mesAno');
+            
+            mesAnoDiv.textContent = `${meses[mesAtual]} ${anoAtual}`;
+            
+            calendarioDiv.innerHTML = '';
+            
+            diasSemana.forEach(dia => {
+                const diaSemanaDomain = document.createElement('div');
+                diaSemanaDomain.className = 'dia-semana';
+                diaSemanaDomain.textContent = dia;
+                calendarioDiv.appendChild(diaSemanaDomain);
+            });
+            
+            const primeiroDia = new Date(anoAtual, mesAtual, 1).getDay();
+            const ultimoDia = new Date(anoAtual, mesAtual + 1, 0).getDate();
+            
+            for (let i = 0; i < primeiroDia; i++) {
+                calendarioDiv.appendChild(document.createElement('div'));
+            }
+            
+            for (let dia = 1; dia <= ultimoDia; dia++) {
+                const diaDomain = document.createElement('div');
+                const diaSemana = new Date(anoAtual, mesAtual, dia).getDay();
+                
+                const isAberto = diaSemana !== 1;
+                const isLimitado = isAberto && (dia === 8 || dia === 15 || dia === 22);
+                
+                let className = 'dia ';
+                if (!isAberto) {
+                    className += 'indisponivel';
+                } else if (isLimitado) {
+                    className += 'limitado';
+                } else {
+                    className += 'disponivel';
+                }
+                
+                diaDomain.className = className;
+                diaDomain.textContent = dia;
+                
+                calendarioDiv.appendChild(diaDomain);
+            }
+        }
+
+        function mesAnterior() {
+            mesAtual--;
+            if (mesAtual < 0) {
+                mesAtual = 11;
+                anoAtual--;
+            }
+            renderizarCalendario();
+        }
+
+        function proximoMes() {
+            mesAtual++;
+            if (mesAtual > 11) {
+                mesAtual = 0;
+                anoAtual++;
+            }
+            renderizarCalendario();
+        }
+
+        renderizarCalendario();
+
+        // Animação de scroll
+        const observador = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observador.observe(el);
+        });
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }); }); </script> </body> </html>
